@@ -1,0 +1,150 @@
+---
+pagetitle: "About"
+page-layout: custom
+anchor-sections: false
+body-classes: page-editorial
+listing:
+  - id: researcher-profile
+    contents: data/profile_rendered.yml
+    template: templates/profile.ejs
+    sort: false
+    filter-ui: false
+  - id: about-resources
+    contents: data/resources.yml
+    template: templates/home-resources.ejs
+    sort: false
+    filter-ui: false
+---
+
+```{=html}
+<header class="masthead masthead-compact">
+  <div class="masthead-inner">
+    <div class="masthead-kicker">The short version &middot; Pittsburgh, PA</div>
+    <h1>About me &amp; CV</h1>
+    <p class="masthead-lead">
+      A reproductive biologist who loves writing bioinformatics code&mdash;following oocytes, piRNAs, and naked mole-rats from Mallorca and Barcelona to Madrid and Pittsburgh.
+    </p>
+    <div class="team-masthead-meta">
+      <span><strong>{{< var pub_count >}}</strong> indexed papers</span>
+      <span class="meta-sep" aria-hidden="true">&middot;</span>
+      <span title="Career citations indexed by OpenAlex"><strong>{{< var career_citations >}}</strong> citations</span>
+      <span class="meta-sep" aria-hidden="true">&middot;</span>
+      <span>h-index <strong>{{< var h_index >}}</strong></span>
+      <span class="meta-sep" aria-hidden="true">&middot;</span>
+      <span>Auto-synced via {{< var sync_source >}} ({{< var last_synced >}})</span>
+    </div>
+  </div>
+</header>
+```
+
+::: {.team-wrap}
+
+<div class="team-section-label">Who I am</div>
+
+::: {#researcher-profile}
+:::
+
+```{=html}
+<div class="team-section-label">Where I&rsquo;ve worked</div>
+<div class="cv-timeline">
+  <div class="cv-row">
+    <div class="cv-period">2023 &ndash; Present</div>
+    <div>
+      <h3 class="cv-role">Postdoctoral Associate</h3>
+      <p class="cv-org">Magee-Womens Research Institute &middot; University of Pittsburgh</p>
+      <p class="cv-detail">Brieño-Enríquez Lab, Department of Obstetrics, Gynecology, and Reproductive Sciences (Pittsburgh, PA, USA). Unpacking lifelong oogenesis, ovarian reserve maintenance, and comparative multi-omics in the naked mole-rat (<em>Heterocephalus glaber</em>) and mammalian models.</p>
+    </div>
+  </div>
+
+  <div class="cv-row">
+    <div class="cv-period">2018 &ndash; 2023</div>
+    <div>
+      <h3 class="cv-role">PhD Researcher</h3>
+      <p class="cv-org">Centro de Investigaciones Biológicas Margarita Salas (CIB-CSIC)</p>
+      <p class="cv-detail">Molecular Biology of Gametogenesis Group with Dr. Jesús del Mazo (Madrid, Spain). Explored piRNA diversification in embryonic gonads, uncovered mitochondrial piRNAs, tested how endocrine disruptors affect fetal ovaries, and built the piRNA-IPdb database.</p>
+    </div>
+  </div>
+</div>
+
+<div class="team-section-label">Where I trained</div>
+<div class="cv-timeline">
+  <div class="cv-row">
+    <div class="cv-period">2018 &ndash; 2023</div>
+    <div>
+      <h3 class="cv-role">PhD in Molecular Biosciences (<em>Doctorado en Biociencias Moleculares</em>)</h3>
+      <p class="cv-org">Universidad Autónoma de Madrid (UAM)</p>
+      <p class="cv-detail">Madrid, Spain &middot; Doctoral research carried out at CIB Margarita Salas (CSIC).</p>
+    </div>
+  </div>
+
+  <div class="cv-row">
+    <div class="cv-period">2017 &ndash; 2018</div>
+    <div>
+      <h3 class="cv-role">MSc in Bioinformatics and Biostatistics</h3>
+      <p class="cv-org">Universitat de Barcelona &middot; Universitat Oberta de Catalunya</p>
+      <p class="cv-detail">Barcelona, Spain</p>
+    </div>
+  </div>
+
+  <div class="cv-row">
+    <div class="cv-period">2016 &ndash; 2017</div>
+    <div>
+      <h3 class="cv-role">MSc in Advanced Genetics</h3>
+      <p class="cv-org">Universitat Autònoma de Barcelona (UAB)</p>
+      <p class="cv-detail">Barcelona, Spain</p>
+    </div>
+  </div>
+
+  <div class="cv-row">
+    <div class="cv-period">2011 &ndash; 2015</div>
+    <div>
+      <h3 class="cv-role">BSc in Biochemistry</h3>
+      <p class="cv-org">Universitat de les Illes Balears (UIB)</p>
+      <p class="cv-detail">Palma de Mallorca, Spain</p>
+    </div>
+  </div>
+</div>
+
+<div class="team-section-label">Open tools &amp; bench protocols</div>
+```
+
+::: {#about-resources}
+:::
+
+```{=html}
+<div class="team-section-label" style="margin-top: 2.5rem;">Community</div>
+<div class="cv-timeline">
+  <div class="cv-row">
+    <div class="cv-period">2020 &ndash; Present</div>
+    <div>
+      <h3 class="cv-role">Member, Spanish Society of Bioinformatics and Computational Biology (SEBiBC)</h3>
+      <p class="cv-org"><a href="https://sebibc.es/" target="_blank" rel="noopener">Sociedad Española de Bioinformática y Biología Computacional</a></p>
+      <p class="cv-detail">Madrid, Spain</p>
+    </div>
+  </div>
+</div>
+
+<div class="citation-methodology" role="note" aria-label="How numbers are synced">
+  <div class="citation-methodology-label">How the metrics stay current</div>
+  <p>
+    Papers, citations, and h-index are pulled automatically from <strong>{{< var sync_source >}}</strong> via ORCID <a href="https://orcid.org/0000-0003-2908-8176" target="_blank" rel="noopener">0000-0003-2908-8176</a> (last synced {{< var last_synced >}}). Preprint/journal pairs are merged by DOI and title so nothing is double-counted.
+  </p>
+</div>
+
+<div class="affiliation-block">
+  <div>
+    <h3>Say hello</h3>
+    <p>
+      Happy to chat about collaborations, datasets, bench protocols, or anything involving ovarian aging, naked mole-rats, small non-coding RNAs, and reproductive toxicology.
+    </p>
+  </div>
+  <div class="affiliation-dl">
+    <div><strong>Lab:</strong> <a href="https://mageewomens.org/investigator/miguel-brieno-enriquez-md-phd" target="_blank" rel="noopener">Brieño-Enríquez Lab</a> (MWRI &middot; Univ. of Pittsburgh)</div>
+    <div><strong>Office:</strong> 204 Craft Avenue, Pittsburgh, PA 15213, USA</div>
+    <div><strong>Email:</strong> <a href="mailto:odb20@pitt.edu">odb20@pitt.edu</a></div>
+    <div><strong>ORCID:</strong> <a href="https://orcid.org/0000-0003-2908-8176" target="_blank" rel="noopener">0000-0003-2908-8176</a></div>
+  </div>
+</div>
+```
+
+:::

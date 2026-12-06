@@ -1,0 +1,25 @@
+# =============================================================================
+# Optional Manual Publication Additions / Overrides
+# =============================================================================
+# Most publications are fetched automatically from OpenAlex & ORCID using the
+# ORCID in data/profile.yml.
+#
+# Use this file ONLY to add in-press papers, preprints, or chapters not yet
+# indexed in OpenAlex/ORCID. Entries here are merged automatically and
+# deduplicated by DOI or title.
+#
+# Example entry (uncomment to use):
+# - title: "Example Forthcoming Paper Title"
+#   date: "2026-12-01"
+#   year: 2026
+#   authors: "Odei Barreñada, Miguel A. Brieño-Enríquez"
+#   journal: "Biology of Reproduction (In press)"
+#   doi: "10.1093/biolre/example"
+#   url: "https://doi.org/10.1093/biolre/example"
+#   oa_url: ""
+#   work_type: "article"
+#   topics:
+#     - "Naked Mole-Rat & Aging"
+#     - "Ovarian & Germ Cell Biology"
+
+[]

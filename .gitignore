@@ -1,0 +1,23 @@
+# Local secrets (never commit API keys to Git!)
+.env
+.env.local
+
+# Quarto build artifacts (CI generates `public/` fresh on every deploy)
+/public/
+/.quarto/
+/_site/
+
+# R / RStudio / IDE / OS files
+/.Rproj.user/
+/.Rhistory
+/.RData
+/.Ruserdata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# NOTE: Keep data/publications.yml, data/highlights.yml, data/profile_metrics.json,
+# assets/collaborations.json, assets/collaborations-data.js, and _variables.yml
+# tracked in git as an offline fallback cache in case an API is temporarily unreachable.
+
+**/*.quarto_ipynb

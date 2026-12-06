@@ -1,0 +1,21 @@
+```{=html}
+<div class="resources-grid">
+<% for (const r of items) { %>
+  <article class="resource-card">
+    <div>
+      <div class="resource-kind"><%= r.kind %></div>
+      <h3 class="resource-title"><%= r.name %></h3>
+      <p class="resource-summary"><%= r.summary %></p>
+    </div>
+    <div class="resource-links">
+      <% if (r.url) { %>
+        <a class="profile-link profile-link-primary" href="<%= r.url %>" target="_blank" rel="noopener"><%= r.url_label || 'Open ↗' %></a>
+      <% } %>
+      <% if (r.secondary_url) { %>
+        <a class="profile-link" href="<%= r.secondary_url %>" target="_blank" rel="noopener"><%= r.secondary_label || 'Details ↗' %></a>
+      <% } %>
+    </div>
+  </article>
+<% } %>
+</div>
+```

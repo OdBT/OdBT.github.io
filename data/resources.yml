@@ -1,0 +1,28 @@
+# =============================================================================
+# Open Software, Databases & Protocols
+# =============================================================================
+# Rendered on both the Home page (index.qmd) and About page (about.qmd).
+
+- name: "piRNA-IPdb v2"
+  kind: "Database · BMC Genomics (2021)"
+  summary: "A curated reference database of mouse PIWI-bound piRNAs—18.9 million sequences pulled from 23 immunoprecipitation datasets—built for mining NGS small RNA experiments."
+  url: "https://github.com/OdBT/piRNA-IPdb_v2"
+  url_label: "GitHub ↗"
+  secondary_url: "https://doi.org/10.1186/s12864-021-08071-6"
+  secondary_label: "Read paper ↗"
+
+- name: "DisruptFem"
+  kind: "Open Code · Genomics & sncRNAs"
+  summary: "Reproducible genomic and small non-coding RNA scripts we use to track how endocrine-disrupting chemicals reshape gene expression in developing embryonic ovaries."
+  url: "https://github.com/OdBT/DisruptFem"
+  url_label: "GitHub ↗"
+  secondary_url: "https://doi.org/10.1038/s41598-025-19787-w"
+  secondary_label: "See study ↗"
+
+- name: "Ex Vivo Embryonic Ovary Culture"
+  kind: "Bench Protocol · Methods in Mol. Biol. (2024)"
+  summary: "A step-by-step lab guide for culturing intact mouse embryonic ovaries ex vivo and following meiotic prophase progression and germ cell differentiation."
+  url: "https://doi.org/10.1007/978-1-0716-3906-1_8"
+  url_label: "Protocol ↗"
+  secondary_url: ""
+  secondary_label: ""

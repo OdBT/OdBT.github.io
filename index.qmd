@@ -1,0 +1,228 @@
+---
+pagetitle: "Home"
+page-layout: custom
+anchor-sections: false
+body-classes: page-editorial
+listing:
+  - id: home-highlights
+    contents: data/highlights.yml
+    template: templates/home-highlights.ejs
+    sort: false
+    filter-ui: false
+    page-size: 3
+  - id: home-resources
+    contents: data/resources.yml
+    template: templates/home-resources.ejs
+    sort: false
+    filter-ui: false
+---
+
+```{=html}
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-hero-grid">
+      <div>
+        <div class="masthead-kicker">Reproductive Biologist &amp; Bioinformatician &middot; Pittsburgh, PA</div>
+        <h1>Hi, I&rsquo;m Odei Barreñada.</h1>
+        <p class="masthead-tagline">I study how ovaries age&mdash;and why naked mole-rats refuse to play by the rules.</p>
+        <p class="masthead-lead">
+          I&rsquo;m a postdoctoral researcher in the Brieño-Enríquez Lab at the Magee-Womens Research Institute and University of Pittsburgh. Splitting my time between wet-lab reproductive biology and multi-omics code, I try to uncover how the ovarian reserve is built, protected, and&mdash;in the extraordinary case of the naked mole-rat (<em>Heterocephalus glaber</em>)&mdash;kept running for decades.
+        </p>
+      </div>
+      <div class="masthead-portrait-wrap">
+        <img class="masthead-portrait" src="{{< var profile_image >}}?v=2" alt="Odei Barreñada">
+      </div>
+    </div>
+    <div class="masthead-meta-row">
+      <div class="masthead-actions">
+        <a class="btn-editorial-primary" href="publications.html">Browse my papers</a>
+        <a class="btn-editorial-secondary" href="about.html">My story &amp; CV</a>
+      </div>
+      <div class="masthead-stats">
+        {{< var pub_count >}} papers &middot; <span title="Career citations indexed by OpenAlex">{{< var career_citations >}} citations</span> &middot; h-index {{< var h_index >}} &middot; {{< var collab_countries >}} countries
+      </div>
+    </div>
+  </div>
+</header>
+```
+
+::: {.editorial-section}
+```{=html}
+<div class="model-spotlight">
+  <figure class="model-spotlight-figure">
+    <img src="images/heterocephalus-oogenesis.jpg" alt="Scientific engraving of a naked mole-rat (Heterocephalus glaber) framed by an arc of developing ovarian follicles" loading="lazy">
+  </figure>
+  <div class="model-spotlight-body">
+    <div class="model-spotlight-kicker">Favorite Study Organism &middot; Heterocephalus glaber</div>
+    <h3>Meet the rodent that rewrites ovarian aging</h3>
+    <p>
+      Most mammals&mdash;humans and lab mice included&mdash;start life with a fixed supply of oocytes that steadily runs out until menopause. Naked mole-rat queens throw out that script: they keep generating new eggs after birth and stay fertile well into their thirties. Figuring out how this &ldquo;everlasting ovary&rdquo; works could eventually show us new ways to safeguard human reproductive healthspan.
+    </p>
+    <div class="model-facts-grid">
+      <div>
+        <div class="model-fact-val">30+ years</div>
+        <div class="model-fact-label">Longest-lived rodent&mdash;still reproducing</div>
+      </div>
+      <div>
+        <div class="model-fact-val">Postnatal</div>
+        <div class="model-fact-label">Continuous oogenesis &amp; ovarian reserve</div>
+      </div>
+      <div>
+        <div class="model-fact-val">T2T Genome</div>
+        <div class="model-fact-label">Telomere-to-telomere multi-omics</div>
+      </div>
+    </div>
+    <a class="research-more-link" href="publications.html#topic=Naked%20Mole-Rat%20%26%20Aging">See the naked mole-rat papers &rarr;</a>
+  </div>
+</div>
+
+<div class="section-bar">
+  <div>
+    <h2>What I work on</h2>
+    <div class="section-bar-note">From subterranean rodents and fetal ovaries to tiny germline RNAs and open bioinformatics tools.</div>
+  </div>
+</div>
+
+<div class="research-grid">
+  <div class="research-item">
+    <div>
+      <div class="research-num">01 &middot; Longevity</div>
+      <h3>The &ldquo;everlasting ovary&rdquo; &amp; naked mole-rats</h3>
+      <p>
+        Tracing the cellular, genetic, and evolutionary tricks that let naked mole-rat queens maintain lifelong fertility&mdash;and asking what mammals with finite ovarian reserves can learn from them.
+      </p>
+    </div>
+    <a class="research-more-link" href="publications.html#topic=Naked%20Mole-Rat%20%26%20Aging">Naked mole-rat &amp; aging papers &rarr;</a>
+  </div>
+
+  <div class="research-item">
+    <div>
+      <div class="research-num">02 &middot; Small RNAs</div>
+      <h3>piRNAs &amp; the germline&rsquo;s tiny bodyguards</h3>
+      <p>
+        Mapping PIWI-interacting RNAs (<strong>piRNAs</strong>)&mdash;including a surprising mitochondrial crew&mdash;and miRNAs in primordial germ cells and gonadal somatic cells as the embryonic gonad takes shape.
+      </p>
+    </div>
+    <a class="research-more-link" href="publications.html#topic=piRNAs%20%26%20Non-Coding%20RNAs">piRNA &amp; small RNA papers &rarr;</a>
+  </div>
+
+  <div class="research-item">
+    <div>
+      <div class="research-num">03 &middot; Toxicology</div>
+      <h3>When chemicals crash fetal ovaries</h3>
+      <p>
+        Testing how environmental endocrine disruptors&mdash;especially <strong>vinclozolin</strong> and <strong>MEHP</strong>&mdash;derail germ cell differentiation, meiotic timing, energy metabolism, apoptosis, and small RNA networks.
+      </p>
+    </div>
+    <a class="research-more-link" href="publications.html#topic=Endocrine%20Disruptors">Endocrine disruptor papers &rarr;</a>
+  </div>
+
+  <div class="research-item">
+    <div>
+      <div class="research-num">04 &middot; Code &amp; Data</div>
+      <h3>Open databases, genomes &amp; multi-omics</h3>
+      <p>
+        Building open-source resources like the <strong>piRNA-IPdb</strong> curated database, and digging into telomere-to-telomere comparative genomes, transcriptomes, and proteomics to decode reproductive biology.
+      </p>
+    </div>
+    <a class="research-more-link" href="publications.html#topic=Genomics%20%26%20Multi-Omics">Genomics &amp; multi-omics papers &rarr;</a>
+  </div>
+</div>
+```
+:::
+
+::: {.editorial-section-band}
+::: {.editorial-section}
+```{=html}
+<div class="section-bar">
+  <div>
+    <h2>Where the science travels</h2>
+    <div class="section-bar-note">{{< var collab_institutions >}} partner labs &amp; institutes across {{< var collab_countries >}} countries and {{< var collab_continents >}} continents &middot; built automatically from co-authored papers ({{< var from_year >}}&ndash;present)</div>
+  </div>
+  <div class="map-controls-bar">
+    <select id="collab-filter-select" class="map-filter-select" aria-label="Filter collaboration map by research topic">
+      <option value="all::">All collaborations</option>
+    </select>
+    <div class="map-view-toggle" role="group" aria-label="Map region view">
+      <button type="button" class="map-toggle-btn is-active" data-map-view="world" aria-pressed="true">World</button>
+      <button type="button" class="map-toggle-btn" data-map-view="north-america" aria-pressed="false">North America</button>
+      <button type="button" class="map-toggle-btn" data-map-view="europe" aria-pressed="false">Europe</button>
+    </div>
+  </div>
+</div>
+
+<div id="collab-filter-summary" class="collab-filter-summary d-none" aria-live="polite"></div>
+
+<div class="collab-map-frame">
+  <div id="collab-map-canvas" class="collab-map-canvas"></div>
+  <div id="collab-tooltip" class="collab-tooltip d-none" role="tooltip"></div>
+  <div class="map-zoom-controls" role="group" aria-label="Map zoom controls">
+    <button type="button" id="map-zoom-in" class="map-zoom-btn" title="Zoom in" aria-label="Zoom in">+</button>
+    <button type="button" id="map-zoom-out" class="map-zoom-btn" title="Zoom out" aria-label="Zoom out">&minus;</button>
+    <button type="button" id="map-zoom-reset" class="map-zoom-btn map-zoom-reset" title="Reset zoom" aria-label="Reset zoom">Reset</button>
+  </div>
+</div>
+
+<div class="collab-quick-row">
+  <span class="collab-quick-label">Top hubs:</span>
+  <div id="collab-quick-chips" class="collab-quick-chips"></div>
+</div>
+
+<div id="collab-detail" class="collab-detail"></div>
+
+<script src="assets/vendor/d3.min.js" defer></script>
+<script src="assets/vendor/topojson-client.min.js" defer></script>
+<script src="assets/vendor/countries-50m.js?v=2" defer></script>
+<script src="assets/collaborations-data.js?v={{< var last_synced >}}" defer></script>
+<script src="assets/collab-map.js?v=2" defer></script>
+```
+:::
+:::
+
+::: {.editorial-section}
+```{=html}
+<div class="section-bar">
+  <div>
+    <h2>Fresh off the press</h2>
+    <div class="section-bar-note">Synced automatically from {{< var sync_source >}} &amp; ORCID &middot; updated {{< var last_synced >}}</div>
+  </div>
+  <a class="section-bar-link" href="publications.html">All {{< var pub_count >}} papers &rarr;</a>
+</div>
+```
+
+::: {#home-highlights}
+:::
+:::
+
+::: {.editorial-section-band}
+::: {.editorial-section}
+```{=html}
+<div class="section-bar">
+  <div>
+    <h2>Tools, databases &amp; bench protocols</h2>
+  </div>
+  <a class="section-bar-link" href="about.html">Full story &amp; CV &rarr;</a>
+</div>
+```
+
+::: {#home-resources}
+:::
+
+```{=html}
+<div class="affiliation-block" style="margin-top: 3rem;">
+  <div>
+    <h3>Where to find me</h3>
+    <p>
+      Right now I&rsquo;m a postdoc in the <strong>Brieño-Enríquez Lab</strong> at the <strong>Magee-Womens Research Institute</strong> and <strong>University of Pittsburgh</strong>&mdash;after completing my PhD in Madrid at <strong>CIB Margarita Salas (CSIC)</strong> &amp; <strong>Universidad Autónoma de Madrid</strong>. Always glad to talk ovarian aging, mole-rats, or small RNAs.
+    </p>
+  </div>
+  <div class="affiliation-dl">
+    <div><strong>Lab:</strong> <a href="https://mageewomens.org/investigator/miguel-brieno-enriquez-md-phd" target="_blank" rel="noopener">Brieño-Enríquez Lab</a> (MWRI &middot; Univ. of Pittsburgh)</div>
+    <div><strong>Office:</strong> 204 Craft Avenue, Pittsburgh, PA 15213, USA</div>
+    <div><strong>Email:</strong> <a href="mailto:odb20@pitt.edu">odb20@pitt.edu</a></div>
+    <div><strong>Elsewhere:</strong> <a href="https://orcid.org/0000-0003-2908-8176" target="_blank" rel="noopener">ORCID</a> &middot; <a href="https://github.com/OdBT" target="_blank" rel="noopener">GitHub</a> &middot; <a href="https://www.researchgate.net/profile/Odei-Barrenada-2" target="_blank" rel="noopener">ResearchGate</a></div>
+  </div>
+</div>
+```
+:::
+:::

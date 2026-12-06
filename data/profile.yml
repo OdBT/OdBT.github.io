@@ -1,0 +1,43 @@
+# =============================================================================
+# Researcher Profile — Single Source of Truth
+# =============================================================================
+# Editing this file automatically updates:
+#   1. The About & CV page (about.qmd)
+#   2. Automatic publication, citation & collaboration map syncing (scripts/sync-publications.ts)
+#
+# To replace the default editorial monogram with a real portrait photo, save a
+# square portrait (~400x400 px) in images/ (e.g., images/odei-barrenada.jpg)
+# and update the `image` field below.
+
+- name: "Odei Barreñada"
+  display_name: "Odei Barreñada, PhD"
+  full_name: "Odei Barreñada Taleb"
+  role: "Postdoctoral Researcher · Reproductive Biology & Bioinformatics"
+  short_role: "Postdoc"
+  section: "researcher"
+  affiliation: "Brieño-Enríquez Lab · Magee-Womens Research Institute & University of Pittsburgh"
+  location: "Pittsburgh, PA, USA"
+  email: "odb20@pitt.edu"
+  orcid: "0000-0003-2908-8176"
+  github: "https://github.com/OdBT"
+  researchgate: "https://www.researchgate.net/profile/Odei-Barrenada-2"
+  lab_url: "https://mageewomens.org/investigator/miguel-brieno-enriquez-md-phd"
+  scholar: ""
+  website: ""
+  image: "images/odei-barrenada.png"
+  bio: "I'm a reproductive biologist and bioinformatician fascinated by how ovaries build and preserve their egg supply—and why aging shuts that process down in most mammals, but not in all of them. Right now I work as a postdoc in the Brieño-Enríquez Lab at the Magee-Womens Research Institute and University of Pittsburgh, pairing wet-lab ovarian models with multi-omics to study lifelong fertility in the naked mole-rat (Heterocephalus glaber) alongside germline small RNAs and endocrine disruptors."
+  interests:
+    - "Ovarian Physiology & Aging"
+    - "Naked Mole-Rat (Heterocephalus glaber)"
+    - "piRNAs & Small Non-Coding RNAs"
+    - "Endocrine Disruptors"
+    - "Bioinformatics & Multi-Omics"
+  aliases:
+    - "Odei Barreñada"
+    - "Odei Barrenada"
+    - "Odei Barreñada Taleb"
+    - "Odei Barreñada-Taleb"
+    - "Odei Barrenada-Taleb"
+    - "O. Barreñada"
+    - "O. Barrenada"
+    - "O Barreñada"

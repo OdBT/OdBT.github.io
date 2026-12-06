@@ -1,0 +1,76 @@
+project:
+  type: website
+  output-dir: public
+  render:
+    - "*.qmd"
+  resources:
+    - images/*
+    - assets/logo.png
+    - assets/favicon.png
+    - assets/logo.svg
+    - assets/logo-full.svg
+    - assets/vendor/d3.min.js
+    - assets/vendor/topojson-client.min.js
+    - assets/vendor/countries-50m.js
+    - assets/collaborations.json
+    - assets/collaborations-data.js
+    - assets/collab-map.js
+  pre-render:
+    - scripts/sync-publications.ts
+
+website:
+  title: "Odei Barreñada"
+  description: "Odei Barreñada, PhD — Reproductive biology, ovarian physiology and aging, small non-coding RNAs, and bioinformatics at the Magee-Womens Research Institute and University of Pittsburgh."
+  favicon: assets/favicon.png
+  open-graph: true
+  page-navigation: false
+  back-to-top-navigation: false
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    logo: assets/logo.png
+    logo-alt: "Naked mole-rat scientist in a lab coat — Odei Barreñada icon"
+    title: "Odei Barreñada"
+    background: white
+    foreground: dark
+    border: true
+    pinned: false
+    left:
+      - text: "Home"
+        href: index.qmd
+      - text: "About"
+        href: about.qmd
+      - text: "Papers"
+        href: publications.qmd
+    right:
+      - text: "ORCID ↗"
+        href: https://orcid.org/0000-0003-2908-8176
+        target: _blank
+      - text: "GitHub ↗"
+        href: https://github.com/OdBT
+        target: _blank
+  page-footer:
+    background: "#F5F8F5"
+    border: true
+    left: |
+      Odei Barreñada, PhD · Pittsburgh, PA (by way of Mallorca & Madrid)
+    center: |
+      Magee-Womens Research Institute · University of Pittsburgh
+    right: |
+      Built with [Quarto](https://quarto.org) by [Lasai Barreñada](https://lasaibarrenada.github.io/)
+
+format:
+  html:
+    theme:
+      - cosmo
+      - styles/custom.scss
+    css: styles/styles.css
+    toc: false
+    smooth-scroll: true
+    link-external-newwindow: true
+    include-in-header:
+      text: |
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,50,1,400..600;1,9..144,50,1,400..500&family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">

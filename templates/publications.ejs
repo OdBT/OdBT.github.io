@@ -1,0 +1,218 @@
+```{=html}
+<%
+  const splitAuthors = (marked, fallback) => {
+    const src = marked || fallback || "";
+    const parts = [];
+    const re = /\[\[([^\]]+)\]\]/g;
+    let last = 0;
+    let m;
+    while ((m = re.exec(src)) !== null) {
+      if (m.index > last) parts.push({ text: src.slice(last, m.index), bold: false });
+      parts.push({ text: m[1], bold: true });
+      last = m.index + m[0].length;
+    }
+    if (last < src.length) parts.push({ text: src.slice(last), bold: false });
+    return parts;
+  };
+
+  const topicCounts = new Map();
+  const typeCounts = new Map();
+  const yearCounts = new Map();
+
+  for (const item of items) {
+    const itemTopics = (item.topics && item.topics.length > 0)
+      ? item.topics
+      : (item.topic ? [item.topic] : []);
+    for (const t of itemTopics) {
+      topicCounts.set(t, (topicCounts.get(t) || 0) + 1);
+    }
+    const typeLabel = item.work_type_label || (
+      item.work_type === 'preprint' ? 'Preprint'
+      : item.work_type === 'review' ? 'Review'
+      : item.work_type === 'book-chapter' ? 'Book Chapter'
+      : 'Journal Article'
+    );
+    typeCounts.set(typeLabel, (typeCounts.get(typeLabel) || 0) + 1);
+    if (item.year) {
+      const y = String(item.year);
+      yearCounts.set(y, (yearCounts.get(y) || 0) + 1);
+    }
+  }
+
+  const preferredTopicOrder = [
+    "Naked Mole-Rat & Aging",
+    "Ovarian & Germ Cell Biology",
+    "piRNAs & Non-Coding RNAs",
+    "Endocrine Disruptors",
+    "Genomics & Multi-Omics",
+    "Reproductive Biology",
+  ];
+  const sortedTopics = Array.from(topicCounts.entries()).sort((a, b) => {
+    const ia = preferredTopicOrder.indexOf(a[0]);
+    const ib = preferredTopicOrder.indexOf(b[0]);
+    if (ia !== -1 && ib !== -1) return ia - ib;
+    if (ia !== -1) return -1;
+    if (ib !== -1) return 1;
+    return b[1] - a[1];
+  });
+
+  const preferredTypeOrder = ["Journal Article", "Review", "Book Chapter", "Preprint"];
+  const sortedTypes = Array.from(typeCounts.entries()).sort((a, b) => {
+    const ia = preferredTypeOrder.indexOf(a[0]);
+    const ib = preferredTypeOrder.indexOf(b[0]);
+    if (ia !== -1 && ib !== -1) return ia - ib;
+    if (ia !== -1) return -1;
+    if (ib !== -1) return 1;
+    return b[1] - a[1];
+  });
+
+  const sortedYears = Array.from(yearCounts.entries()).sort((a, b) => Number(b[0]) - Number(a[0]));
+%>
+
+<div class="pubs-layout">
+  <div class="pubs-main">
+    <div id="pub-active-filters" class="active-filters-bar d-none" aria-live="polite">
+      <div class="active-filters-left">
+        <span id="pub-filter-count" class="active-filter-count"></span>
+        <div id="pub-active-pills" class="active-filter-pills"></div>
+      </div>
+      <button type="button" id="pub-reset-all" class="reset-filters-btn">Clear filters</button>
+    </div>
+
+    <div class="list pub-list">
+    <% for (const item of items) {
+         const itemTopics = (item.topics && item.topics.length > 0)
+           ? item.topics
+           : (item.topic ? [item.topic] : []);
+         const typeLabel = item.work_type_label || (
+           item.work_type === 'preprint' ? 'Preprint'
+           : item.work_type === 'review' ? 'Review'
+           : item.work_type === 'book-chapter' ? 'Book Chapter'
+           : 'Journal Article'
+         );
+    %>
+      <article class="pub-entry"
+        <%= metadataAttrs(item) %>
+        data-topics="<%= itemTopics.join('||') %>"
+        data-type="<%= typeLabel %>"
+        data-work-type="<%= item.work_type || 'article' %>"
+        data-year="<%= item.year %>"
+        data-cited-by="<%= Number(item.cited_by || 0) %>"
+        data-title="<%= item.title %>"
+        data-authors="<%= item.authors %>"
+        data-journal="<%= item.journal %>"
+        data-doi="<%= item.doi || '' %>"
+        data-url="<%= item.url || '' %>">
+        <div class="pub-meta-top">
+          <button type="button" class="pub-year pub-year-btn listing-year" data-filter-year="<%= item.year %>" title="Filter by year: <%= item.year %>"><%= item.year %></button>
+          <span class="pub-journal listing-journal"><%= item.journal %></span>
+          <% if (item.work_type === 'preprint') { %>
+            <span class="pub-preprint-tag">Preprint</span>
+          <% } else if (item.work_type === 'review' || item.work_type === 'book-chapter') { %>
+            <span class="pub-type-tag"><%= typeLabel %></span>
+          <% } %>
+          <% const citedCount = Number(item.cited_by || 0); %>
+          <span class="pub-citations<%= citedCount === 0 ? ' pub-citations-zero' : '' %>" title="Citations indexed by OpenAlex">
+            <%= citedCount.toLocaleString('en-US') %> <%= citedCount === 1 ? 'citation' : 'citations' %>
+          </span>
+          <span class="listing-cited_by d-none"><%= citedCount %></span>
+          <span class="listing-date d-none"><%= item.date %></span>
+        </div>
+
+        <div class="pub-title listing-title">
+          <% if (item.url) { %>
+            <a href="<%= item.url %>" target="_blank" rel="noopener"><%= item.title %></a>
+          <% } else { %>
+            <%= item.title %>
+          <% } %>
+        </div>
+
+        <p class="pub-authors listing-authors"><% for (const seg of splitAuthors(item.authors_marked, item.authors)) { %><% if (seg.bold) { %><strong><%= seg.text %></strong><% } else { %><%= seg.text %><% } %><% } %></p>
+
+        <div class="pub-footer">
+          <div class="pub-links-row">
+            <% if (item.doi) { %>
+              <a class="pub-doi-link" href="<%= item.url %>" target="_blank" rel="noopener">doi:<%= item.doi %></a>
+            <% } else if (item.url) { %>
+              <a class="pub-doi-link" href="<%= item.url %>" target="_blank" rel="noopener">Article &nearr;</a>
+            <% } %>
+
+            <% if (item.oa_url && item.oa_url !== item.url) { %>
+              <a class="pub-oa-link" href="<%= item.oa_url %>" target="_blank" rel="noopener">Open Access &nearr;</a>
+            <% } else if (item.oa_url) { %>
+              <span class="pub-oa-text">Open Access</span>
+            <% } %>
+
+            <button type="button" class="pub-cite-btn" title="Copy BibTeX citation">BibTeX</button>
+          </div>
+
+          <div class="pub-tags-row">
+            <% for (const t of itemTopics) { %>
+              <button type="button" class="pub-topic-chip" data-filter-topic="<%= t %>" title="Filter by topic: <%= t %>"><%= t %></button>
+            <% } %>
+            <% if (itemTopics.length > 0 && typeLabel) { %>
+              <span class="pub-tag-sep" aria-hidden="true">/</span>
+            <% } %>
+            <button type="button" class="pub-researcher-chip" data-filter-type="<%= typeLabel %>" title="Filter by type: <%= typeLabel %>"><%= typeLabel %></button>
+          </div>
+        </div>
+      </article>
+    <% } %>
+    </div>
+  </div>
+
+  <div class="pubs-filter-sidebar" role="complementary" aria-label="Filter publications">
+    <div class="filter-group">
+      <div class="filter-group-header">
+        <h2 class="filter-group-title">Research Topics</h2>
+      </div>
+      <div class="filter-group-list" role="group" aria-label="Filter by research topic">
+        <button type="button" class="filter-item filter-item-topic is-active" data-topic="">
+          <span class="filter-item-label">All topics</span>
+          <span class="filter-item-count" data-count-topic=""><%= items.length %></span>
+        </button>
+        <% for (const [topic, count] of sortedTopics) { %>
+          <button type="button" class="filter-item filter-item-topic" data-topic="<%= topic %>">
+            <span class="filter-item-label"><%= topic %></span>
+            <span class="filter-item-count" data-count-topic="<%= topic %>"><%= count %></span>
+          </button>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-group-header">
+        <h2 class="filter-group-title">Publication Type</h2>
+      </div>
+      <div class="filter-group-list" role="group" aria-label="Filter by publication type">
+        <button type="button" class="filter-item is-active" data-type="">
+          <span class="filter-item-label">All types</span>
+          <span class="filter-item-count" data-count-type=""><%= items.length %></span>
+        </button>
+        <% for (const [typeName, count] of sortedTypes) { %>
+          <button type="button" class="filter-item" data-type="<%= typeName %>">
+            <span class="filter-item-label"><%= typeName %></span>
+            <span class="filter-item-count" data-count-type="<%= typeName %>"><%= count %></span>
+          </button>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-group-header">
+        <h2 class="filter-group-title">Year</h2>
+      </div>
+      <div class="filter-year-grid" role="group" aria-label="Filter by year">
+        <button type="button" class="filter-year-pill is-active" data-year="">All</button>
+        <% for (const [yr, count] of sortedYears) { %>
+          <button type="button" class="filter-year-pill" data-year="<%= yr %>" title="<%= count %> publications in <%= yr %>"><%= yr %></button>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="filter-group filter-export-group">
+      <button type="button" id="pub-export-bib" class="export-bib-btn">Export visible BibTeX (.bib)</button>
+    </div>
+  </div>
+</div>
+```

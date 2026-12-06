@@ -1,0 +1,492 @@
+---
+pagetitle: "Papers"
+page-layout: custom
+anchor-sections: false
+body-classes: page-editorial
+listing:
+  id: researcher-publications
+  contents: data/publications.yml
+  template: templates/publications.ejs
+  sort: "date desc"
+  sort-ui: [date, cited_by, title]
+  filter-ui: [title, authors, journal, year]
+  categories: false
+  page-size: 20
+  field-types:
+    cited_by: number
+  field-display-names:
+    date: "Publication date"
+    cited_by: "Citations"
+    title: "Title"
+    authors: "Authors"
+    journal: "Journal"
+    year: "Year"
+---
+
+```{=html}
+<header class="masthead masthead-compact">
+  <div class="masthead-inner">
+    <div class="masthead-kicker">Odei Barreñada &middot; {{< var from_year >}}&ndash;Present</div>
+    <h1>Papers &amp; Preprints</h1>
+    <p class="masthead-lead">
+      Journal articles, reviews, book chapters, and preprints&mdash;kept up to date automatically from {{< var sync_source >}} using ORCID 0000-0003-2908-8176 (last synced {{< var last_synced >}}).
+    </p>
+  </div>
+</header>
+```
+
+::: {.pubs-page-wrap}
+
+<p class="pubs-sync-meta"><strong>{{< var pub_count >}}</strong> unique papers since <strong>{{< var from_year >}}</strong> (<strong title="Deduplicated citations across the papers listed below (OpenAlex)">{{< var total_citations >}}</strong> citations &middot; career total <strong>{{< var career_citations >}}</strong> &middot; h-index <strong>{{< var h_index >}}</strong>). Search below, sort by <strong>date</strong>, <strong>citations</strong>, or <strong>title</strong>, or mix and match <strong>Research Topic</strong>, <strong>Publication Type</strong>, and <strong>Year</strong>.</p>
+
+```{=html}
+<details class="citation-method-details">
+  <summary>How citations are counted</summary>
+  <p>
+    Records and citation counts come automatically from <strong>{{< var sync_source >}}</strong> via ORCID <a href="https://orcid.org/0000-0003-2908-8176" target="_blank" rel="noopener">0000-0003-2908-8176</a> (last synced {{< var last_synced >}}). Matching preprints and published versions are merged by DOI and title so each paper is only counted once.
+  </p>
+</details>
+```
+
+::: {#researcher-publications}
+:::
+
+:::
+
+```{=html}
+<script>
+(function () {
+  const LISTING_ID = "listing-researcher-publications";
+  let selectedTopic = "";
+  let selectedType = "";
+  let selectedYear = "";
+
+  function getList() {
+    return window["quarto-listings"] && window["quarto-listings"][LISTING_ID];
+  }
+
+  function itemTopics(item) {
+    const raw = (item.elm && item.elm.getAttribute("data-topics")) || "";
+    return raw ? raw.split("||").filter(Boolean) : [];
+  }
+
+  function itemType(item) {
+    return (item.elm && item.elm.getAttribute("data-type")) || "";
+  }
+
+  function itemYear(item) {
+    return (item.elm && item.elm.getAttribute("data-year")) || "";
+  }
+
+  function toBibTeX(elm) {
+    const title = (elm.getAttribute("data-title") || "").trim();
+    const authorsRaw = (elm.getAttribute("data-authors") || "").replace(/…/g, "others").trim();
+    const journal = (elm.getAttribute("data-journal") || "").trim();
+    const year = (elm.getAttribute("data-year") || "").trim();
+    const doi = (elm.getAttribute("data-doi") || "").trim();
+    const url = (elm.getAttribute("data-url") || "").trim();
+    const workType = (elm.getAttribute("data-work-type") || "article").trim().toLowerCase();
+
+    const firstAuthor = (authorsRaw.split(",")[0] || "author")
+      .trim()
+      .split(/\s+/)
+      .pop()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-zA-Z0-9]/g, "")
+      .toLowerCase();
+    const firstWord = (title.split(/\s+/).find((w) => w.length > 3) || "paper")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-zA-Z0-9]/g, "")
+      .toLowerCase();
+    const citeKey = `${firstAuthor || "ref"}${year || ""}${firstWord || ""}`;
+    const bibAuthors = authorsRaw
+      .split(/\s*,\s*/)
+      .filter(Boolean)
+      .join(" and ");
+
+    const entryType = workType === "book-chapter" ? "incollection" : "article";
+    const venueField = workType === "book-chapter" ? "booktitle" : "journal";
+
+    const lines = [
+      `@${entryType}{${citeKey},`,
+      `  author    = {${bibAuthors}},`,
+      `  title     = {{${title}}},`,
+      journal ? `  ${venueField.padEnd(9)} = {${journal}},` : "",
+      year ? `  year      = {${year}},` : "",
+      doi ? `  doi       = {${doi}},` : "",
+      url && !doi ? `  url       = {${url}},` : "",
+      `}`,
+    ].filter(Boolean);
+    return lines.join("\n");
+  }
+
+  function parseHash() {
+    const hash = window.location.hash.replace(/^#/, "");
+    const params = new URLSearchParams(hash);
+    const topic = params.get("topic") || "";
+    const type = params.get("type") || "";
+    const year = params.get("year") || "";
+    const legacyCategory = params.get("category") || "";
+
+    if (topic || type || year) {
+      selectedTopic = topic;
+      selectedType = type;
+      selectedYear = year;
+      return;
+    }
+
+    if (legacyCategory) {
+      const hasTopic = document.querySelector(
+        `.pubs-filter-sidebar [data-topic="${CSS.escape(legacyCategory)}"]`
+      );
+      const hasType = document.querySelector(
+        `.pubs-filter-sidebar [data-type="${CSS.escape(legacyCategory)}"]`
+      );
+      if (hasTopic) {
+        selectedTopic = legacyCategory;
+        selectedType = "";
+        selectedYear = "";
+      } else if (hasType) {
+        selectedType = legacyCategory;
+        selectedTopic = "";
+        selectedYear = "";
+      }
+    }
+  }
+
+  function writeHash() {
+    const params = new URLSearchParams();
+    if (selectedTopic) params.set("topic", selectedTopic);
+    if (selectedType) params.set("type", selectedType);
+    if (selectedYear) params.set("year", selectedYear);
+    const str = params.toString();
+    const next = str ? `#${str}` : window.location.pathname + window.location.search;
+    window.history.replaceState(null, "", next);
+  }
+
+  function updateCounts(list) {
+    const tCounts = new Map();
+    const typeCounts = new Map();
+    const yCounts = new Map();
+    let totalForTopicGroup = 0;
+    let totalForTypeGroup = 0;
+
+    for (const item of list.items) {
+      const tList = itemTopics(item);
+      const tp = itemType(item);
+      const yr = itemYear(item);
+
+      const matchTopic = !selectedTopic || tList.includes(selectedTopic);
+      const matchType = !selectedType || tp === selectedType;
+      const matchYear = !selectedYear || yr === selectedYear;
+
+      if (matchType && matchYear) {
+        totalForTopicGroup++;
+        for (const t of tList) tCounts.set(t, (tCounts.get(t) || 0) + 1);
+      }
+      if (matchTopic && matchYear) {
+        totalForTypeGroup++;
+        if (tp) typeCounts.set(tp, (typeCounts.get(tp) || 0) + 1);
+      }
+      if (matchTopic && matchType && yr) {
+        yCounts.set(yr, (yCounts.get(yr) || 0) + 1);
+      }
+    }
+
+    document.querySelectorAll("[data-count-topic]").forEach((el) => {
+      const topic = el.getAttribute("data-count-topic");
+      el.textContent = String(topic ? (tCounts.get(topic) || 0) : totalForTopicGroup);
+    });
+
+    document.querySelectorAll("[data-count-type]").forEach((el) => {
+      const tp = el.getAttribute("data-count-type");
+      el.textContent = String(tp ? (typeCounts.get(tp) || 0) : totalForTypeGroup);
+    });
+
+    document.querySelectorAll(".pubs-filter-sidebar .filter-year-pill[data-year]").forEach((btn) => {
+      const yr = btn.getAttribute("data-year");
+      if (!yr) return;
+      const c = yCounts.get(yr) || 0;
+      btn.classList.toggle("is-dimmed", c === 0 && yr !== selectedYear);
+      btn.setAttribute("title", `${c} ${c === 1 ? "publication" : "publications"} in ${yr}`);
+    });
+  }
+
+  function updateActiveUi(list) {
+    document.querySelectorAll(".pubs-filter-sidebar [data-topic]").forEach((btn) => {
+      const val = btn.getAttribute("data-topic") || "";
+      btn.classList.toggle("is-active", val === selectedTopic);
+    });
+
+    document.querySelectorAll(".pubs-filter-sidebar [data-type]").forEach((btn) => {
+      const val = btn.getAttribute("data-type") || "";
+      btn.classList.toggle("is-active", val === selectedType);
+    });
+
+    document.querySelectorAll(".pubs-filter-sidebar [data-year]").forEach((btn) => {
+      const val = btn.getAttribute("data-year") || "";
+      btn.classList.toggle("is-active", val === selectedYear);
+    });
+
+    const exportBtn = document.getElementById("pub-export-bib");
+    if (exportBtn) {
+      const n = list.matchingItems.length;
+      exportBtn.textContent = `Export BibTeX (${n})`;
+      exportBtn.disabled = n === 0;
+    }
+
+    const bar = document.getElementById("pub-active-filters");
+    const countEl = document.getElementById("pub-filter-count");
+    const pillsEl = document.getElementById("pub-active-pills");
+    if (!bar || !countEl || !pillsEl) return;
+
+    const hasFilter = Boolean(selectedTopic || selectedType || selectedYear);
+    bar.classList.toggle("d-none", !hasFilter);
+    if (!hasFilter) return;
+
+    const matched = list.matchingItems.length;
+    const total = list.items.length;
+    countEl.textContent = `Showing ${matched} of ${total}`;
+
+    pillsEl.innerHTML = "";
+    if (selectedTopic) {
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "active-pill active-pill-topic";
+      pill.textContent = `${selectedTopic} ×`;
+      pill.onclick = () => {
+        selectedTopic = "";
+        applyFilters(true);
+      };
+      pillsEl.appendChild(pill);
+    }
+    if (selectedType) {
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "active-pill active-pill-researcher";
+      pill.textContent = `${selectedType} ×`;
+      pill.onclick = () => {
+        selectedType = "";
+        applyFilters(true);
+      };
+      pillsEl.appendChild(pill);
+    }
+    if (selectedYear) {
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "active-pill active-pill-year";
+      pill.textContent = `${selectedYear} ×`;
+      pill.onclick = () => {
+        selectedYear = "";
+        applyFilters(true);
+      };
+      pillsEl.appendChild(pill);
+    }
+  }
+
+  function applyFilters(syncHash) {
+    const list = getList();
+    if (!list) return;
+
+    if (!selectedTopic && !selectedType && !selectedYear) {
+      list.filter();
+    } else {
+      list.filter((item) => {
+        const tOk = !selectedTopic || itemTopics(item).includes(selectedTopic);
+        const tpOk = !selectedType || itemType(item) === selectedType;
+        const yOk = !selectedYear || itemYear(item) === selectedYear;
+        return tOk && tpOk && yOk;
+      });
+    }
+
+    list.show(1, list.page);
+    updateCounts(list);
+    updateActiveUi(list);
+    if (syncHash) writeHash();
+  }
+
+  function init() {
+    const list = getList();
+    if (!list) {
+      setTimeout(init, 60);
+      return;
+    }
+
+    document.querySelectorAll(".pubs-filter-sidebar [data-topic]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-topic") || "";
+        selectedTopic = (val && selectedTopic === val) ? "" : val;
+        applyFilters(true);
+      });
+    });
+
+    document.querySelectorAll(".pubs-filter-sidebar [data-type]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-type") || "";
+        selectedType = (val && selectedType === val) ? "" : val;
+        applyFilters(true);
+      });
+    });
+
+    document.querySelectorAll(".pubs-filter-sidebar [data-year]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-year") || "";
+        selectedYear = (val && selectedYear === val) ? "" : val;
+        applyFilters(true);
+      });
+    });
+
+    const listingEl = document.getElementById(LISTING_ID);
+    if (listingEl) {
+      listingEl.addEventListener("click", (e) => {
+        const target = e.target;
+        if (!(target instanceof Element)) return;
+
+        const citeBtn = target.closest(".pub-cite-btn");
+        if (citeBtn) {
+          const entry = citeBtn.closest(".pub-entry");
+          if (!entry) return;
+          const bib = toBibTeX(entry);
+          const done = () => {
+            const orig = citeBtn.textContent;
+            citeBtn.textContent = "Copied";
+            citeBtn.classList.add("is-copied");
+            setTimeout(() => {
+              citeBtn.textContent = orig;
+              citeBtn.classList.remove("is-copied");
+            }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(bib).then(done).catch(() => {
+              window.prompt("Copy BibTeX citation:", bib);
+            });
+          } else {
+            window.prompt("Copy BibTeX citation:", bib);
+          }
+          return;
+        }
+
+        const tBtn = target.closest("[data-filter-topic]");
+        if (tBtn) {
+          const val = tBtn.getAttribute("data-filter-topic") || "";
+          selectedTopic = (selectedTopic === val) ? "" : val;
+          applyFilters(true);
+          return;
+        }
+        const tpBtn = target.closest("[data-filter-type]");
+        if (tpBtn) {
+          const val = tpBtn.getAttribute("data-filter-type") || "";
+          selectedType = (selectedType === val) ? "" : val;
+          applyFilters(true);
+          return;
+        }
+        const yBtn = target.closest("[data-filter-year]");
+        if (yBtn) {
+          const val = yBtn.getAttribute("data-filter-year") || "";
+          selectedYear = (selectedYear === val) ? "" : val;
+          applyFilters(true);
+        }
+      });
+    }
+
+    const exportBtn = document.getElementById("pub-export-bib");
+    if (exportBtn) {
+      exportBtn.addEventListener("click", () => {
+        const entries = list.matchingItems
+          .map((item) => item.elm && toBibTeX(item.elm))
+          .filter(Boolean);
+        if (entries.length === 0) return;
+        const blob = new Blob([entries.join("\n\n") + "\n"], { type: "application/x-bibtex;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "odei-barrenada-publications.bib";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+    }
+
+    const sortSelect = document.getElementById("listing-researcher-publications-sort");
+    const pubListEl = document.querySelector("#listing-researcher-publications .pub-list");
+
+    function applySortSelection() {
+      if (!sortSelect) return;
+      const opt = sortSelect.options[sortSelect.selectedIndex];
+      if (!opt || !opt.value) return;
+      const field = opt.value;
+      const dir = opt.getAttribute("data-direction") || "asc";
+      const isCitations = field === "listing-cited_by-sort";
+
+      if (pubListEl) {
+        pubListEl.classList.toggle("is-sorted-by-citations", isCitations);
+      }
+
+      if (isCitations) {
+        const tieSign = dir === "desc" ? -1 : 1;
+        list.sort(field, {
+          order: dir,
+          sortFunction: (a, b) => {
+            const ca = Number(a.elm && a.elm.getAttribute("data-cited-by")) || 0;
+            const cb = Number(b.elm && b.elm.getAttribute("data-cited-by")) || 0;
+            if (ca !== cb) return ca - cb;
+            const da = Number(a.elm && a.elm.getAttribute("data-listing-date-sort")) || 0;
+            const db = Number(b.elm && b.elm.getAttribute("data-listing-date-sort")) || 0;
+            return (db - da) * tieSign;
+          },
+        });
+      } else {
+        list.sort(field, { order: dir });
+      }
+      list.show(1, list.page);
+    }
+
+    if (sortSelect) {
+      const highOpt = sortSelect.querySelector('option[value="listing-cited_by-sort"][data-direction="desc"]');
+      const lowOpt = sortSelect.querySelector('option[value="listing-cited_by-sort"][data-direction="asc"]');
+      const defaultOpt = sortSelect.querySelector('option[value="index"]');
+      if (defaultOpt && highOpt) {
+        defaultOpt.insertAdjacentElement("afterend", highOpt);
+        if (lowOpt) highOpt.insertAdjacentElement("afterend", lowOpt);
+      }
+      sortSelect.onchange = null;
+      sortSelect.addEventListener("change", applySortSelection);
+    }
+
+    const resetBtn = document.getElementById("pub-reset-all");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        selectedTopic = "";
+        selectedType = "";
+        selectedYear = "";
+        applyFilters(true);
+      });
+    }
+
+    list.on("updated", () => updateActiveUi(list));
+
+    window.addEventListener("hashchange", () => {
+      parseHash();
+      applyFilters(false);
+    });
+
+    parseHash();
+    if (selectedTopic || selectedType || selectedYear) {
+      applyFilters(false);
+    } else {
+      updateCounts(list);
+      updateActiveUi(list);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+```

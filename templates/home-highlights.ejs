@@ -1,0 +1,48 @@
+```{=html}
+<%
+  const splitAuthors = (marked, fallback) => {
+    const src = marked || fallback || "";
+    const parts = [];
+    const re = /\[\[([^\]]+)\]\]/g;
+    let last = 0;
+    let m;
+    while ((m = re.exec(src)) !== null) {
+      if (m.index > last) parts.push({ text: src.slice(last, m.index), bold: false });
+      parts.push({ text: m[1], bold: true });
+      last = m.index + m[0].length;
+    }
+    if (last < src.length) parts.push({ text: src.slice(last), bold: false });
+    return parts;
+  };
+%>
+<div class="home-pub-list">
+<% for (const item of items) {
+     const itemTopics = (item.topics && item.topics.length > 0)
+       ? item.topics.slice(0, 2)
+       : (item.topic ? [item.topic] : []);
+%>
+  <article class="home-pub-row">
+    <div class="home-pub-year"><%= item.year %></div>
+    <div>
+      <h3 class="home-pub-title">
+        <% if (item.url) { %>
+          <a href="<%= item.url %>" target="_blank" rel="noopener"><%= item.title %></a>
+        <% } else { %>
+          <%= item.title %>
+        <% } %>
+      </h3>
+      <p class="home-pub-authors"><% for (const seg of splitAuthors(item.authors_marked, item.authors)) { %><% if (seg.bold) { %><strong><%= seg.text %></strong><% } else { %><%= seg.text %><% } %><% } %></p>
+      <div class="home-pub-meta">
+        <span class="home-pub-journal"><%= item.journal %></span>
+        <% if (item.doi) { %>
+          <a class="pub-doi-link" href="<%= item.url %>" target="_blank" rel="noopener">doi:<%= item.doi %></a>
+        <% } %>
+        <% for (const t of itemTopics) { %>
+          <a class="pub-topic-chip" href="publications.html#topic=<%= encodeURIComponent(t) %>"><%= t %></a>
+        <% } %>
+      </div>
+    </div>
+  </article>
+<% } %>
+</div>
+```

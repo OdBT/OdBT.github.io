@@ -1,0 +1,1148 @@
+{
+  "updated": "2026-12-06",
+  "from_year": 2018,
+  "origin": {
+    "name": "Magee-Womens Research Institute · University of Pittsburgh",
+    "short_name": "Pittsburgh",
+    "city": "Pittsburgh",
+    "country": "United States",
+    "country_code": "US",
+    "lat": 40.4406,
+    "lon": -79.9959
+  },
+  "total_institutions": 36,
+  "total_countries": 12,
+  "total_continents": 4,
+  "continents": [
+    "Africa",
+    "Asia",
+    "Europe",
+    "North America"
+  ],
+  "available_topics": [
+    "Naked Mole-Rat & Aging",
+    "Ovarian & Germ Cell Biology",
+    "piRNAs & Non-Coding RNAs",
+    "Endocrine Disruptors",
+    "Genomics & Multi-Omics",
+    "Reproductive Biology"
+  ],
+  "available_members": [
+    "Odei Barreñada"
+  ],
+  "country_papers": {
+    "CA": 1,
+    "CH": 1,
+    "GB": 1,
+    "RO": 1,
+    "CN": 1,
+    "CZ": 1,
+    "US": 2,
+    "DE": 1,
+    "PT": 1,
+    "ZA": 1,
+    "ES": 6,
+    "IT": 1
+  },
+  "country_papers_by_topic": {
+    "Naked Mole-Rat & Aging": {
+      "CA": 1,
+      "CH": 1,
+      "GB": 1,
+      "RO": 1,
+      "CN": 1,
+      "CZ": 1,
+      "US": 1,
+      "DE": 1,
+      "PT": 1,
+      "ZA": 1
+    },
+    "Genomics & Multi-Omics": {
+      "CA": 1,
+      "CH": 1,
+      "GB": 1,
+      "RO": 1,
+      "CN": 1,
+      "CZ": 1,
+      "US": 2,
+      "DE": 1,
+      "PT": 1,
+      "ZA": 1,
+      "ES": 1
+    },
+    "Reproductive Biology": {
+      "US": 1
+    },
+    "Ovarian & Germ Cell Biology": {
+      "ES": 5,
+      "IT": 1
+    },
+    "piRNAs & Non-Coding RNAs": {
+      "ES": 4,
+      "IT": 1
+    },
+    "Endocrine Disruptors": {
+      "ES": 2
+    }
+  },
+  "country_papers_by_member": {
+    "Odei Barreñada": {
+      "CA": 1,
+      "CH": 1,
+      "GB": 1,
+      "RO": 1,
+      "CN": 1,
+      "CZ": 1,
+      "US": 2,
+      "DE": 1,
+      "PT": 1,
+      "ZA": 1,
+      "ES": 6,
+      "IT": 1
+    }
+  },
+  "partners": [
+    {
+      "id": "madrid::ES",
+      "name": "Consejo Superior de Investigaciones Científicas",
+      "institutions": [
+        {
+          "name": "Consejo Superior de Investigaciones Científicas",
+          "papers": 6
+        },
+        {
+          "name": "Centro de Investigaciones Biológicas Margarita Salas",
+          "papers": 6
+        }
+      ],
+      "city": "Madrid",
+      "country": "Spain",
+      "country_code": "ES",
+      "lat": 40.4165,
+      "lon": -3.7026,
+      "papers": 6,
+      "by_topic": {
+        "Ovarian & Germ Cell Biology": 5,
+        "piRNAs & Non-Coding RNAs": 4,
+        "Endocrine Disruptors": 2,
+        "Genomics & Multi-Omics": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 6
+      },
+      "recent_papers": [
+        {
+          "title": "Vinclozolin and MEHP disrupt piRNA and miRNA expression and increase apoptosis in embryonic mouse ovaries",
+          "year": 2025,
+          "url": "https://doi.org/10.1038/s41598-025-19787-w",
+          "topics": [
+            "Ovarian & Germ Cell Biology",
+            "piRNAs & Non-Coding RNAs",
+            "Endocrine Disruptors"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        },
+        {
+          "title": "Analysis of Meiotic Progression by Ex Vivo Culture of Mouse Embryonic Ovaries",
+          "year": 2024,
+          "url": "https://doi.org/10.1007/978-1-0716-3906-1_8",
+          "topics": [
+            "Ovarian & Germ Cell Biology"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        },
+        {
+          "title": "Unraveling mitochondrial piRNAs in mouse embryonic gonadal cells",
+          "year": 2022,
+          "url": "https://doi.org/10.1038/s41598-022-14414-4",
+          "topics": [
+            "Ovarian & Germ Cell Biology",
+            "piRNAs & Non-Coding RNAs"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        },
+        {
+          "title": "piRNA-IPdb: a PIWI-bound piRNAs database to mining NGS sncRNA data and beyond",
+          "year": 2021,
+          "url": "https://doi.org/10.1186/s12864-021-08071-6",
+          "topics": [
+            "piRNAs & Non-Coding RNAs",
+            "Genomics & Multi-Omics"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        },
+        {
+          "title": "The antiandrogenic vinclozolin induces differentiation delay of germ cells and changes in energy metabolism in 3D cultures of fetal ovaries",
+          "year": 2020,
+          "url": "https://doi.org/10.1038/s41598-020-75116-3",
+          "topics": [
+            "Ovarian & Germ Cell Biology",
+            "Endocrine Disruptors"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        },
+        {
+          "title": "Diversification of piRNAs expressed in PGCs and somatic cells during embryonic gonadal development",
+          "year": 2020,
+          "url": "https://doi.org/10.1080/15476286.2020.1757908",
+          "topics": [
+            "Ovarian & Germ Cell Biology",
+            "piRNAs & Non-Coding RNAs"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elche::ES",
+      "name": "Universitat de Miguel Hernández d'Elx",
+      "institutions": [
+        {
+          "name": "Universitat de Miguel Hernández d'Elx",
+          "papers": 2
+        }
+      ],
+      "city": "Elche",
+      "country": "Spain",
+      "country_code": "ES",
+      "lat": 38.2622,
+      "lon": -0.7011,
+      "papers": 2,
+      "by_topic": {
+        "Ovarian & Germ Cell Biology": 1,
+        "piRNAs & Non-Coding RNAs": 2,
+        "Genomics & Multi-Omics": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 2
+      },
+      "recent_papers": [
+        {
+          "title": "Unraveling mitochondrial piRNAs in mouse embryonic gonadal cells",
+          "year": 2022,
+          "url": "https://doi.org/10.1038/s41598-022-14414-4",
+          "topics": [
+            "Ovarian & Germ Cell Biology",
+            "piRNAs & Non-Coding RNAs"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        },
+        {
+          "title": "piRNA-IPdb: a PIWI-bound piRNAs database to mining NGS sncRNA data and beyond",
+          "year": 2021,
+          "url": "https://doi.org/10.1186/s12864-021-08071-6",
+          "topics": [
+            "piRNAs & Non-Coding RNAs",
+            "Genomics & Multi-Omics"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toronto::CA",
+      "name": "Ontario Institute for Cancer Research",
+      "institutions": [
+        {
+          "name": "Ontario Institute for Cancer Research",
+          "papers": 1
+        },
+        {
+          "name": "The Hospital for Sick Children",
+          "papers": 1
+        },
+        {
+          "name": "University of Toronto",
+          "papers": 1
+        },
+        {
+          "name": "Donnelly Centre for Cellular and Biomolecular Research",
+          "papers": 1
+        }
+      ],
+      "city": "Toronto",
+      "country": "Canada",
+      "country_code": "CA",
+      "lat": 43.7064,
+      "lon": -79.3986,
+      "papers": 1,
+      "by_topic": {
+        "Naked Mole-Rat & Aging": 1,
+        "Genomics & Multi-Omics": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Decoding the naked mole-rat genome, telomere to telomere",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.14.758906",
+          "topics": [
+            "Naked Mole-Rat & Aging",
+            "Genomics & Multi-Omics"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bern::CH",
+      "name": "University of Bern",
+      "institutions": [
+        {
+          "name": "University of Bern",
+          "papers": 1
+        }
+      ],
+      "city": "Bern",
+      "country": "Switzerland",
+      "country_code": "CH",
+      "lat": 46.9481,
+      "lon": 7.4474,
+      "papers": 1,
+      "by_topic": {
+        "Naked Mole-Rat & Aging": 1,
+        "Genomics & Multi-Omics": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Decoding the naked mole-rat genome, telomere to telomere",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.14.758906",
+          "topics": [
+            "Naked Mole-Rat & Aging",
+            "Genomics & Multi-Omics"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lausanne::CH",
+      "name": "SIB Swiss Institute of Bioinformatics",
+      "institutions": [
+        {
+          "name": "SIB Swiss Institute of Bioinformatics",
+          "papers": 1
+        }
+      ],
+      "city": "Lausanne",
+      "country": "Switzerland",
+      "country_code": "CH",
+      "lat": 46.516,
+      "lon": 6.6328,
+      "papers": 1,
+      "by_topic": {
+        "Naked Mole-Rat & Aging": 1,
+        "Genomics & Multi-Omics": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Decoding the naked mole-rat genome, telomere to telomere",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.14.758906",
+          "topics": [
+            "Naked Mole-Rat & Aging",
+            "Genomics & Multi-Omics"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cambridge::GB",
+      "name": "University of Cambridge",
+      "institutions": [
+        {
+          "name": "University of Cambridge",
+          "papers": 1
+        },
+        {
+          "name": "European Bioinformatics Institute",
+          "papers": 1
+        }
+      ],
+      "city": "Cambridge",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "lat": 52.2,
+      "lon": 0.1167,
+      "papers": 1,
+      "by_topic": {
+        "Naked Mole-Rat & Aging": 1,
+        "Genomics & Multi-Omics": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Decoding the naked mole-rat genome, telomere to telomere",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.14.758906",
+          "topics": [
+            "Naked Mole-Rat & Aging",
+            "Genomics & Multi-Omics"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cluj napoca::RO",
+      "name": "Transylvanian Institute of Neuroscience",
+      "institutions": [
+        {
+          "name": "Transylvanian Institute of Neuroscience",
+          "papers": 1
+        }
+      ],
+      "city": "Cluj-Napoca",
+      "country": "Romania",
+      "country_code": "RO",
+      "lat": 46.7667,
+      "lon": 23.6,
+      "papers": 1,
+      "by_topic": {
+        "Naked Mole-Rat & Aging": 1,
+        "Genomics & Multi-Omics": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Decoding the naked mole-rat genome, telomere to telomere",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.14.758906",
+          "topics": [
+            "Naked Mole-Rat & Aging",
+            "Genomics & Multi-Omics"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wenzhou::CN",
+      "name": "Wenzhou Medical University",
+      "institutions": [
+        {
+          "name": "Wenzhou Medical University",
+          "papers": 1
+        }
+      ],
+      "city": "Wenzhou",
+      "country": "China",
+      "country_code": "CN",
+      "lat": 27.9994,
+      "lon": 120.6668,
+      "papers": 1,
+      "by_topic": {
+        "Naked Mole-Rat & Aging": 1,
+        "Genomics & Multi-Omics": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Decoding the naked mole-rat genome, telomere to telomere",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.14.758906",
+          "topics": [
+            "Naked Mole-Rat & Aging",
+            "Genomics & Multi-Omics"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ceske budejovice::CZ",
+      "name": "University of South Bohemia in České Budějovice",
+      "institutions": [
+        {
+          "name": "University of South Bohemia in České Budějovice",
+          "papers": 1
+        }
+      ],
+      "city": "České Budějovice",
+      "country": "Czechia",
+      "country_code": "CZ",
+      "lat": 48.9745,
+      "lon": 14.4743,
+      "papers": 1,
+      "by_topic": {
+        "Naked Mole-Rat & Aging": 1,
+        "Genomics & Multi-Omics": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Decoding the naked mole-rat genome, telomere to telomere",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.14.758906",
+          "topics": [
+            "Naked Mole-Rat & Aging",
+            "Genomics & Multi-Omics"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prague::CZ",
+      "name": "Czech Academy of Sciences",
+      "institutions": [
+        {
+          "name": "Czech Academy of Sciences",
+          "papers": 1
+        },
+        {
+          "name": "Czech Academy of Sciences, Institute of Animal Physiology and Genetics",
+          "papers": 1
+        }
+      ],
+      "city": "Prague",
+      "country": "Czechia",
+      "country_code": "CZ",
+      "lat": 50.088,
+      "lon": 14.4208,
+      "papers": 1,
+      "by_topic": {
+        "Naked Mole-Rat & Aging": 1,
+        "Genomics & Multi-Omics": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Decoding the naked mole-rat genome, telomere to telomere",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.14.758906",
+          "topics": [
+            "Naked Mole-Rat & Aging",
+            "Genomics & Multi-Omics"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seattle::US",
+      "name": "University of Washington",
+      "institutions": [
+        {
+          "name": "University of Washington",
+          "papers": 1
+        }
+      ],
+      "city": "Seattle",
+      "country": "United States",
+      "country_code": "US",
+      "lat": 47.6062,
+      "lon": -122.3321,
+      "papers": 1,
+      "by_topic": {
+        "Naked Mole-Rat & Aging": 1,
+        "Genomics & Multi-Omics": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Decoding the naked mole-rat genome, telomere to telomere",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.14.758906",
+          "topics": [
+            "Naked Mole-Rat & Aging",
+            "Genomics & Multi-Omics"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frankfurt am main::DE",
+      "name": "Max Planck Institute for Brain Research",
+      "institutions": [
+        {
+          "name": "Max Planck Institute for Brain Research",
+          "papers": 1
+        }
+      ],
+      "city": "Frankfurt am Main",
+      "country": "Germany",
+      "country_code": "DE",
+      "lat": 50.1744,
+      "lon": 8.6298,
+      "papers": 1,
+      "by_topic": {
+        "Naked Mole-Rat & Aging": 1,
+        "Genomics & Multi-Omics": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Decoding the naked mole-rat genome, telomere to telomere",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.14.758906",
+          "topics": [
+            "Naked Mole-Rat & Aging",
+            "Genomics & Multi-Omics"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "san francisco::US",
+      "name": "University of California, San Francisco",
+      "institutions": [
+        {
+          "name": "University of California, San Francisco",
+          "papers": 1
+        }
+      ],
+      "city": "San Francisco",
+      "country": "United States",
+      "country_code": "US",
+      "lat": 37.7749,
+      "lon": -122.4194,
+      "papers": 1,
+      "by_topic": {
+        "Naked Mole-Rat & Aging": 1,
+        "Genomics & Multi-Omics": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Decoding the naked mole-rat genome, telomere to telomere",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.14.758906",
+          "topics": [
+            "Naked Mole-Rat & Aging",
+            "Genomics & Multi-Omics"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "berlin::DE",
+      "name": "Max Delbrück Center",
+      "institutions": [
+        {
+          "name": "Max Delbrück Center",
+          "papers": 1
+        }
+      ],
+      "city": "Berlin",
+      "country": "Germany",
+      "country_code": "DE",
+      "lat": 52.5244,
+      "lon": 13.4105,
+      "papers": 1,
+      "by_topic": {
+        "Naked Mole-Rat & Aging": 1,
+        "Genomics & Multi-Omics": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Decoding the naked mole-rat genome, telomere to telomere",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.14.758906",
+          "topics": [
+            "Naked Mole-Rat & Aging",
+            "Genomics & Multi-Omics"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lisbon::PT",
+      "name": "Gulbenkian Institute for Molecular Medicine",
+      "institutions": [
+        {
+          "name": "Gulbenkian Institute for Molecular Medicine",
+          "papers": 1
+        }
+      ],
+      "city": "Lisbon",
+      "country": "Portugal",
+      "country_code": "PT",
+      "lat": 38.7167,
+      "lon": -9.1333,
+      "papers": 1,
+      "by_topic": {
+        "Naked Mole-Rat & Aging": 1,
+        "Genomics & Multi-Omics": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Decoding the naked mole-rat genome, telomere to telomere",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.14.758906",
+          "topics": [
+            "Naked Mole-Rat & Aging",
+            "Genomics & Multi-Omics"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mississauga::CA",
+      "name": "University of Toronto Mississauga",
+      "institutions": [
+        {
+          "name": "University of Toronto Mississauga",
+          "papers": 1
+        }
+      ],
+      "city": "Mississauga",
+      "country": "Canada",
+      "country_code": "CA",
+      "lat": 43.5789,
+      "lon": -79.6583,
+      "papers": 1,
+      "by_topic": {
+        "Naked Mole-Rat & Aging": 1,
+        "Genomics & Multi-Omics": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Decoding the naked mole-rat genome, telomere to telomere",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.14.758906",
+          "topics": [
+            "Naked Mole-Rat & Aging",
+            "Genomics & Multi-Omics"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "montreal::CA",
+      "name": "Jewish General Hospital",
+      "institutions": [
+        {
+          "name": "Jewish General Hospital",
+          "papers": 1
+        },
+        {
+          "name": "Lady Davis Institute for Medical Research",
+          "papers": 1
+        }
+      ],
+      "city": "Montreal",
+      "country": "Canada",
+      "country_code": "CA",
+      "lat": 45.5088,
+      "lon": -73.5878,
+      "papers": 1,
+      "by_topic": {
+        "Naked Mole-Rat & Aging": 1,
+        "Genomics & Multi-Omics": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Decoding the naked mole-rat genome, telomere to telomere",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.14.758906",
+          "topics": [
+            "Naked Mole-Rat & Aging",
+            "Genomics & Multi-Omics"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "london::GB",
+      "name": "UK Dementia Research Institute",
+      "institutions": [
+        {
+          "name": "UK Dementia Research Institute",
+          "papers": 1
+        },
+        {
+          "name": "Queen Mary University of London",
+          "papers": 1
+        },
+        {
+          "name": "Barts Cancer Institute",
+          "papers": 1
+        }
+      ],
+      "city": "London",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "lat": 51.5085,
+      "lon": -0.1257,
+      "papers": 1,
+      "by_topic": {
+        "Naked Mole-Rat & Aging": 1,
+        "Genomics & Multi-Omics": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Decoding the naked mole-rat genome, telomere to telomere",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.14.758906",
+          "topics": [
+            "Naked Mole-Rat & Aging",
+            "Genomics & Multi-Omics"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cincinnati::US",
+      "name": "University of Cincinnati",
+      "institutions": [
+        {
+          "name": "University of Cincinnati",
+          "papers": 1
+        }
+      ],
+      "city": "Cincinnati",
+      "country": "United States",
+      "country_code": "US",
+      "lat": 39.1271,
+      "lon": -84.5144,
+      "papers": 1,
+      "by_topic": {
+        "Naked Mole-Rat & Aging": 1,
+        "Genomics & Multi-Omics": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Decoding the naked mole-rat genome, telomere to telomere",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.14.758906",
+          "topics": [
+            "Naked Mole-Rat & Aging",
+            "Genomics & Multi-Omics"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cape town::ZA",
+      "name": "University of the Western Cape",
+      "institutions": [
+        {
+          "name": "University of the Western Cape",
+          "papers": 1
+        }
+      ],
+      "city": "Cape Town",
+      "country": "South Africa",
+      "country_code": "ZA",
+      "lat": -33.9258,
+      "lon": 18.4232,
+      "papers": 1,
+      "by_topic": {
+        "Naked Mole-Rat & Aging": 1,
+        "Genomics & Multi-Omics": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Decoding the naked mole-rat genome, telomere to telomere",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.14.758906",
+          "topics": [
+            "Naked Mole-Rat & Aging",
+            "Genomics & Multi-Omics"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pretoria::ZA",
+      "name": "University of Pretoria",
+      "institutions": [
+        {
+          "name": "University of Pretoria",
+          "papers": 1
+        }
+      ],
+      "city": "Pretoria",
+      "country": "South Africa",
+      "country_code": "ZA",
+      "lat": -25.7449,
+      "lon": 28.1878,
+      "papers": 1,
+      "by_topic": {
+        "Naked Mole-Rat & Aging": 1,
+        "Genomics & Multi-Omics": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Decoding the naked mole-rat genome, telomere to telomere",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.14.758906",
+          "topics": [
+            "Naked Mole-Rat & Aging",
+            "Genomics & Multi-Omics"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chevy chase::US",
+      "name": "Howard Hughes Medical Institute",
+      "institutions": [
+        {
+          "name": "Howard Hughes Medical Institute",
+          "papers": 1
+        }
+      ],
+      "city": "Chevy Chase",
+      "country": "United States",
+      "country_code": "US",
+      "lat": 39.0029,
+      "lon": -77.0712,
+      "papers": 1,
+      "by_topic": {
+        "Naked Mole-Rat & Aging": 1,
+        "Genomics & Multi-Omics": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Decoding the naked mole-rat genome, telomere to telomere",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.14.758906",
+          "topics": [
+            "Naked Mole-Rat & Aging",
+            "Genomics & Multi-Omics"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "philadelphia::US",
+      "name": "University of Pennsylvania",
+      "institutions": [
+        {
+          "name": "University of Pennsylvania",
+          "papers": 1
+        }
+      ],
+      "city": "Philadelphia",
+      "country": "United States",
+      "country_code": "US",
+      "lat": 39.9524,
+      "lon": -75.1636,
+      "papers": 1,
+      "by_topic": {
+        "Genomics & Multi-Omics": 1,
+        "Reproductive Biology": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "The impact of significant weight loss following bariatric surgery on the differential expression of phosphopeptides in human seminal fluid",
+          "year": 2026,
+          "url": "https://doi.org/10.3389/fendo.2026.1907857",
+          "topics": [
+            "Genomics & Multi-Omics",
+            "Reproductive Biology"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "salamanca::ES",
+      "name": "Universidad de Salamanca",
+      "institutions": [
+        {
+          "name": "Universidad de Salamanca",
+          "papers": 1
+        },
+        {
+          "name": "Instituto de Biología Funcional y Genómica",
+          "papers": 1
+        }
+      ],
+      "city": "Salamanca",
+      "country": "Spain",
+      "country_code": "ES",
+      "lat": 40.9688,
+      "lon": -5.6639,
+      "papers": 1,
+      "by_topic": {
+        "Ovarian & Germ Cell Biology": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Analysis of Meiotic Progression by Ex Vivo Culture of Mouse Embryonic Ovaries",
+          "year": 2024,
+          "url": "https://doi.org/10.1007/978-1-0716-3906-1_8",
+          "topics": [
+            "Ovarian & Germ Cell Biology"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "milan::IT",
+      "name": "University of Milan",
+      "institutions": [
+        {
+          "name": "University of Milan",
+          "papers": 1
+        },
+        {
+          "name": "European Institute of Oncology",
+          "papers": 1
+        }
+      ],
+      "city": "Milan",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 45.4643,
+      "lon": 9.1895,
+      "papers": 1,
+      "by_topic": {
+        "Ovarian & Germ Cell Biology": 1,
+        "piRNAs & Non-Coding RNAs": 1
+      },
+      "by_member": {
+        "Odei Barreñada": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Unraveling mitochondrial piRNAs in mouse embryonic gonadal cells",
+          "year": 2022,
+          "url": "https://doi.org/10.1038/s41598-022-14414-4",
+          "topics": [
+            "Ovarian & Germ Cell Biology",
+            "piRNAs & Non-Coding RNAs"
+          ],
+          "members": [
+            "Odei Barreñada"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+# Build the Quarto site with a fresh OpenAlex/ORCID sync, verify it, and deploy it to GitHub Pages
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/configure-pages@v5
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: Render site
+        env:
+          FORCE_PUB_SYNC: "1"
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: quarto render
+      - name: Verify build
+        run: quarto run scripts/verify-build.ts
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

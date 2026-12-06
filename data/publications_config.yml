@@ -1,0 +1,35 @@
+# =============================================================================
+# Automatic Publication Sync Configuration
+# =============================================================================
+# Controls how scripts/sync-publications.ts fetches, filters, and highlights
+# publications from OpenAlex (with automatic ORCID Public API fallback).
+
+# Earliest publication year to include on the website
+from_year: 2018
+
+# Maximum number of publications to pull from OpenAlex (paginated automatically)
+max_results: 250
+
+# Polite contact email for OpenAlex User-Agent header (optional)
+contact_email: "odb20@pitt.edu"
+
+# Number of featured publications shown on the Home page
+home_highlights_count: 3
+
+# Optional: Pin specific DOIs to always appear in Home page highlights.
+# Leave empty [] to automatically showcase the newest peer-reviewed publications.
+# Example:
+# pinned_highlight_dois:
+#   - "10.1146/annurev-genet-011626-014848"
+#   - "10.1038/s41598-025-19787-w"
+pinned_highlight_dois: []
+
+# Optional: DOIs to exclude (e.g., errata, duplicates, non-research notices)
+exclude_dois: []
+
+# Optional: Override auto-assigned Research Topics for specific papers (by DOI).
+# Format each line as "doi | Topic 1, Topic 2"
+# Example:
+# topic_overrides:
+#   - "10.1146/annurev-genet-011626-014848 | Naked Mole-Rat & Aging, Ovarian & Germ Cell Biology"
+topic_overrides: []

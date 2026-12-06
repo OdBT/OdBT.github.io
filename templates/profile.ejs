@@ -1,0 +1,52 @@
+```{=html}
+<% for (const m of items) { %>
+<article class="pi-entry" id="profile">
+  <img class="member-avatar-lg" src="<%= m.image %><%= m.image.includes('?') ? '&' : '?' %>v=2" alt="<%= m.display_name || m.name %>">
+  <div>
+    <h2 class="member-name-heading"><%= m.display_name || m.name %></h2>
+    <p class="member-role-line"><%= m.role %></p>
+    <p class="member-affiliation"><%= m.affiliation %></p>
+    <% if (Number(m.cited_by_count || 0) > 0 || Number(m.h_index || 0) > 0) { %>
+      <div class="member-metrics">
+        <% if (Number(m.cited_by_count || 0) > 0) { %>
+          <span class="member-citations" title="Total career citations indexed by OpenAlex"><strong><%= Number(m.cited_by_count).toLocaleString('en-US') %></strong> citations</span>
+        <% } %>
+        <% if (Number(m.h_index || 0) > 0) { %>
+          <span class="member-citations" title="h-index indexed by OpenAlex">h-index <strong><%= Number(m.h_index) %></strong></span>
+        <% } %>
+      </div>
+    <% } %>
+    <p class="member-bio" style="margin-top: 0.75rem;"><%= m.bio %></p>
+    <% if (m.interests && m.interests.length > 0) { %>
+      <p class="member-interests-line" style="margin-bottom: 0.9rem;">
+        <strong>Focus:</strong> <%= m.interests.join(" · ") %>
+      </p>
+    <% } %>
+    <div class="member-links">
+      <a class="profile-link profile-link-primary" href="publications.html">Publications &rarr;</a>
+      <% if (m.orcid) { %>
+        <a class="profile-link" href="https://orcid.org/<%= m.orcid %>" target="_blank" rel="noopener">ORCID</a>
+      <% } %>
+      <% if (m.github) { %>
+        <a class="profile-link" href="<%= m.github %>" target="_blank" rel="noopener">GitHub</a>
+      <% } %>
+      <% if (m.researchgate) { %>
+        <a class="profile-link" href="<%= m.researchgate %>" target="_blank" rel="noopener">ResearchGate</a>
+      <% } %>
+      <% if (m.scholar) { %>
+        <a class="profile-link" href="<%= m.scholar %>" target="_blank" rel="noopener">Google Scholar</a>
+      <% } %>
+      <% if (m.lab_url) { %>
+        <a class="profile-link" href="<%= m.lab_url %>" target="_blank" rel="noopener">Brieño-Enríquez Lab</a>
+      <% } %>
+      <% if (m.email) { %>
+        <a class="profile-link" href="mailto:<%= m.email %>">Email</a>
+      <% } %>
+      <% if (m.website) { %>
+        <a class="profile-link" href="<%= m.website %>" target="_blank" rel="noopener">Website</a>
+      <% } %>
+    </div>
+  </div>
+</article>
+<% } %>
+```
